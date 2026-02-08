@@ -1,0 +1,25 @@
+public class Test extends Thread {
+
+    public void run() {
+        System.out.println(
+            Thread.currentThread().getName() +
+            " running with priority " +
+            Thread.currentThread().getPriority()
+        );
+    }
+
+    public static void main(String[] args) {
+
+        Test t1 = new Test();
+        Test t2 = new Test();
+
+        t1.setName("Low Priority Thread");
+        t2.setName("High Priority Thread");
+
+        t1.setPriority(Thread.MIN_PRIORITY); // 1
+        t2.setPriority(Thread.MAX_PRIORITY); // 10
+
+        t1.start();
+        t2.start();
+    }
+}
